@@ -1,0 +1,278 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #111613;
+  color: #e3ddc9;
+  font: 14px system-ui;
+}
+main {
+  max-width: 1580px;
+  margin: auto;
+  padding: 1.6vw;
+}
+header,
+nav,
+label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+strong {
+  font-size: clamp(14px, 1.4vw, 24px);
+  letter-spacing: 0.14em;
+}
+em,
+a {
+  color: #dfb46a;
+}
+output {
+  margin-left: auto;
+  color: #f6cb80;
+}
+nav {
+  padding: 10px 0;
+}
+button,
+select,
+label {
+  color: inherit;
+  background: #28322d;
+  border: 1px solid #49554c;
+  border-radius: 4px;
+  padding: 8px;
+  cursor: pointer;
+  font: bold 13px system-ui;
+}
+button:hover,
+button.on,
+#start {
+  background: #dbb673;
+  color: #161713;
+}
+#panic {
+  background: #973736;
+}
+#bank {
+  flex: 1;
+  max-width: 330px;
+  background: #101411;
+  color: #f5ce84;
+}
+#dice {
+  font: 24px/1 system-ui;
+  padding: 5px 12px;
+}
+#midi,
+small {
+  margin-left: auto;
+}
+input {
+  accent-color: #e4b25c;
+  width: 72px;
+  margin: 0;
+}
+input[type="checkbox"] {
+  width: auto;
+}
+section {
+  overflow: auto;
+  border-radius: 7px;
+  background: #1f2722;
+}
+#panel {
+  position: relative;
+  min-width: 1060px;
+  aspect-ratio: 1600/537;
+  background: url(upstream/polivoks.png) center bottom/100% auto no-repeat;
+  container-type: inline-size;
+}
+.brand {
+  position: absolute;
+  left: 17.65%;
+  top: 1.4%;
+  width: 31.6%;
+  height: 15.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8cqw;
+  background: #1c241f;
+  color: #e0e0d6;
+  font:
+    italic 1000 2.45cqw Arial,
+    sans-serif;
+  letter-spacing: -0.08cqw;
+}
+svg {
+  height: 88%;
+}
+.dial {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 0;
+  width: 2.1%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #424942, #151915 65%);
+  box-shadow:
+    0 2px 3px #000,
+    inset 0 0 0 1px #101310;
+  touch-action: none;
+  padding: 0;
+  cursor: ns-resize;
+}
+.dial:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#f2e7c9, #f2e7c9) center 6%/8% 30% no-repeat;
+  transform: rotate(var(--angle));
+}
+.big {
+  width: 3.25%;
+}
+.switch {
+  width: 1.65%;
+  aspect-ratio: 0.72;
+  border-radius: 2px;
+  background: #ddd5b8;
+  border-bottom: 0.65cqw solid #938b72;
+}
+.switch.active {
+  border-bottom: none;
+  border-top: 0.65cqw solid #938b72;
+}
+.switch:before {
+  display: none;
+}
+.dial:hover,
+.selected {
+  outline: 2px solid #fbc671;
+}
+.pedal {
+  width: 7.7%;
+  aspect-ratio: 4;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    #d9bc79 var(--level),
+    #333933 var(--level)
+  );
+}
+#keys {
+  height: clamp(125px, 14vw, 225px);
+  display: flex;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  border: 6px solid #242722;
+  border-top: 5px solid #763335;
+}
+.key {
+  flex: 1;
+  background: linear-gradient(#aca999, #fffef2 19%, #dedbcb);
+  border: 1px solid #333;
+  border-radius: 0 0 5px 5px;
+  box-shadow: inset 0 -6px #b8b59f;
+  color: #716b59;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+}
+.black {
+  position: absolute;
+  height: 62%;
+  background: linear-gradient(90deg, #080908, #30312e, #111);
+  box-shadow:
+    0 5px 3px #0008,
+    inset 0 -6px #080908;
+  z-index: 1;
+}
+.lit {
+  background: #e2af55;
+}
+footer {
+  padding: 18px 0;
+  font-size: 12px;
+  color: #acae9f;
+}
+small {
+  letter-spacing: 0.17em;
+}
+@media (max-width: 750px) {
+  main {
+    padding: 8px;
+  }
+  strong {
+    width: 100%;
+  }
+  output {
+    margin: 0 auto 0 0;
+  }
+  small {
+    display: none;
+  }
+  #panel {
+    min-width: 1250px;
+  }
+  #midi {
+    margin: 0;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    background: #111613;
+    z-index: 3;
+  }
+}
+.jump {
+  display: none;
+}
+@media (max-width: 1120px) {
+  .jump {
+    display: flex;
+    gap: 3px;
+    margin: 0 0 6px;
+  }
+  .jump button {
+    flex: 1;
+    padding: 6px 1px;
+    font-size: 12px;
+  }
+}
+#power {
+  position: absolute;
+  left: 93.34%;
+  top: 86.6%;
+  transform: translate(-50%, -50%);
+  width: 1.55%;
+  height: 6%;
+  padding: 0;
+  background: #9c3036;
+  border: 2px solid #131815;
+}
+#power:hover {
+  background: #e03b37;
+}
+#panel:after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 1.5%;
+  height: 100%;
+  background: #151713;
+}
+.dial:after {
+  content: "";
+  position: absolute;
+  inset: -0.46cqw;
+  border-radius: 50%;
+}
+.pedal:before {
+  display: none;
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><link rel="icon" href="data:," /><title>
+    FYUB – ПАРОВОЗ | DATENZWERGS EDELSCHROTT
+  </title>
+  <link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <strong>DATENZWERGS <em>EDELSCHROTT</em></strong
+      ><output id="status">Initialisierung …</output
+      ><button id="start">▶ AUDIO</button>
+    </header>
+    <nav>
+      <button id="prev">◀</button
+      ><select aria-label="Preset" id="bank"></select
+      ><button id="next">▶</button><button id="save">Speichern</button
+      ><button id="load">Import</button
+      ><input id="file" type="file" accept=".json" hidden /><button id="store">
+        Export</button
+      ><button id="dice" title="Randomizer">⚄</button>
+      <button id="midi">MIDI</button
+      ><select hidden id="devices" aria-label="MIDI"></select
+      ><button id="learn">Learn</button><button id="panic">Panic</button>
+    </nav>
+    <div class="jump">
+      <button data-x="0">LFO</button><button data-x=".17">VCO I</button
+      ><button data-x=".335">VCO II</button><button data-x=".49">Filter</button
+      ><button data-x=".69">Amp</button><button data-x="1">Pedal</button>
+    </div>
+    <section>
+      <div id="panel">
+        <button id="power" aria-label="Power"></button>
+        <div class="brand">
+          <svg viewBox="0 0 100 90">
+            <path
+              d="M50 6L95 83H5Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="6"
+              stroke-linejoin="round"
+            />
+            <path
+              fill="currentColor"
+              d="M39 70Q52 64 41 58C25 56 33 42 41 45C41 28 62 32 59 44C77 39 74 61 60 58Q48 56 53 64L61 70Z"
+            /></svg
+          >FYUB – ПАРОВОЗ
+        </div>
+      </div>
+    </section>
+    <nav>
+      <button id="down">− OCT</button><span id="oct"></span
+      ><button id="up">+ OCT</button
+      ><label>Poly <input type="checkbox" id="Poly" /></label
+      ><label>Stimmen <input type="range" id="Voices" min="2" max="8" /></label
+      ><button id="mic">Aux In</button
+      ><label
+        >Vol
+        <input
+          id="volume"
+          type="range"
+          min="0"
+          max="1"
+          step=".01"
+          value=".7" /></label
+      ><small>A W S E D F T G Z H U J K</small>
+    </nav>
+    <div id="keys"></div>
+    <footer>
+      Modifizierte Webfassung · Based on KoniSynth by @k0n1m4k1 -
+      <a href="https://github.com/k0n1m4k1/KoniSynth"
+        >https://github.com/k0n1m4k1/KoniSynth</a
+      >
+      · <a href="LICENSE">AGPLv3</a> · <a href="ADDITIONAL-TERMS.txt">§7</a> ·
+      <a href="THIRD-PARTY-NOTICES.txt">Credits</a> ·
+      <a href="source.zip">Quellcode</a>
+    </footer>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</html>
